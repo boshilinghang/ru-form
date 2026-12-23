@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>俄语推广 · 促教助学公益行动</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --navy:#102040; --b1:#0d2f6c; --b2:#1565c0; --b3:#2196d8;
+    --pale:#e7f1fb; --cool:#f5f8fc; --ink:#243044; --muted:#6b7789; --line:#dde6f1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);background:#eef2f7;line-height:1.65;
+    font-size:15px;
+  }
+  .wrap{max-width:560px;margin:0 auto;background:#fff;min-height:100vh;
+    box-shadow:0 0 40px rgba(16,32,64,.08);}
+
+  /* ---------- 封面 ---------- */
+  .hero{position:relative;overflow:hidden;min-height:400px;display:flex;flex-direction:column;justify-content:flex-end;}
+  .hero-img{position:absolute;inset:0;background:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TPXkbpKkBoM5IOxmNhucxYa4n1w") center 72%/cover;}
+  .hero-mask{position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(8,20,46,.94) 0%,rgba(10,30,68,.78) 32%,rgba(13,47,108,.66) 58%,rgba(11,34,76,.95) 100%);}
+  .hero-in{position:relative;z-index:2;padding:26px 24px 30px;}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:34px;}
+  .brand img{height:22px;width:auto;object-fit:contain;}
+  .brand span{font-size:10.5px;letter-spacing:1.2px;color:#9dc0e6;font-weight:700;}
+  .kick{display:inline-block;font-size:11px;letter-spacing:2px;color:#8fc4ee;font-weight:700;
+    border:1px solid rgba(143,196,238,.45);border-radius:3px;padding:4px 9px;margin-bottom:16px;}
+  .hero h1{font-size:31px;line-height:1.32;color:#fff;font-weight:900;letter-spacing:.5px;}
+  .hero h1 em{font-style:normal;color:#7cc4f5;display:block;}
+  .hero p{color:#cfe0f3;font-size:14px;margin-top:14px;line-height:1.75;}
+  .hero-org{margin-top:26px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22);
+    font-size:12px;color:#a9c2dd;line-height:1.8;}
+  .hero-org b{color:#fff;font-weight:700;}
+
+  /* ---------- 判断条 ---------- */
+  .tell{background:var(--b2);color:#fff;padding:16px 24px;display:flex;gap:12px;align-items:flex-start;}
+  .tell .dot{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;margin-top:2px;}
+  .tell p{font-size:14px;line-height:1.6;font-weight:500;}
+  .tell p b{font-weight:900;}
+
+  /* ---------- 通用节 ---------- */
+  .sec{padding:32px 24px 8px;}
+  .sec.dark{background:linear-gradient(160deg,var(--b1),var(--b2));color:#fff;padding:34px 24px 30px;}
+  .sec.cool{background:var(--cool);padding:32px 24px 26px;}
+  .no{font-size:11px;letter-spacing:2px;color:var(--b3);font-weight:900;margin-bottom:8px;display:block;}
+  .sec.dark .no{color:#7cc4f5;}
+  h2{font-size:22px;line-height:1.4;font-weight:900;color:var(--navy);letter-spacing:.3px;margin-bottom:6px;}
+  h2 em{font-style:normal;color:var(--b2);}
+  .sec.dark h2{color:#fff;}
+  .sec.dark h2 em{color:#8fd0f7;}
+  .lead{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:22px;}
+  .sec.dark .lead{color:#c7dcf1;}
+
+  /* 政策quote */
+  .quote{background:var(--pale);border-left:4px solid var(--b3);border-radius:0 8px 8px 0;
+    padding:16px 18px;font-size:13.5px;line-height:1.85;color:#23456e;margin:16px 0 10px;}
+  .quote b{color:var(--b1);}
+  .note{font-size:11.5px;color:#8b97a8;line-height:1.7;margin-top:10px;}
+
+  /* 对比卡 */
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px;}
+  .cmp div{border-radius:10px;padding:14px 14px 15px;border:1px solid var(--line);background:#fff;}
+  .cmp .k{font-size:11px;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+  .cmp .v{font-size:19px;font-weight:900;color:var(--b1);line-height:1.3;}
+  .cmp .u{font-size:11.5px;color:var(--muted);margin-top:3px;}
+
+  /* 三条理由 */
+  .why{margin-top:8px;}
+  .why li{list-style:none;display:flex;gap:14px;padding:16px 0;border-bottom:1px dashed #e2eaf4;}
+  .why li:last-child{border-bottom:none;}
+  .why .n{flex:0 0 30px;height:30px;border-radius:8px;background:var(--pale);color:var(--b2);
+    font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;}
+  .why .t{font-size:14.5px;font-weight:700;color:var(--navy);margin-bottom:3px;}
+  .why .d{font-size:13px;color:var(--muted);line-height:1.7;}
+
+  /* 两条路径 */
+  .path{border-radius:12px;padding:18px 18px 20px;margin-bottom:14px;position:relative;overflow:hidden;}
+  .path.a{background:#fff;border:1.5px solid var(--line);}
+  .path.b{background:linear-gradient(150deg,var(--b1),var(--b2));color:#fff;
+    box-shadow:0 10px 24px rgba(13,47,108,.22);}
+  .path .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1px;
+    padding:3px 9px;border-radius:20px;margin-bottom:10px;}
+  .path.a .tag{background:var(--pale);color:var(--b2);}
+  .path.b .tag{background:rgba(255,255,255,.2);color:#fff;}
+  .path h3{font-size:17px;font-weight:900;margin-bottom:8px;}
+  .path.a h3{color:var(--navy);}
+  .path p{font-size:13px;line-height:1.75;}
+  .path.a p{color:var(--muted);}
+  .path.b p{color:#d3e5f7;}
+  .path .res{font-size:12.5px;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(21,101,192,.25);}
+  .path.a .res{color:var(--b2);border-color:var(--line);}
+  .path.b .res{color:#a8d6f8;border-color:rgba(255,255,255,.22);}
+  .path .res b{font-weight:900;}
+  .mid{font-size:14px;font-weight:700;color:var(--navy);text-align:center;
+    padding:6px 0 22px;letter-spacing:.3px;}
+
+  /* 课程形态 */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+  .cell{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;}
+  .cell .h{font-size:13px;font-weight:900;color:var(--b1);margin-bottom:5px;}
+  .cell .b{font-size:12.5px;color:var(--muted);line-height:1.65;}
+  .tbd{margin-top:14px;border:1.5px dashed rgba(255,255,255,.35);border-radius:10px;padding:14px 16px;background:rgba(255,255,255,.08);}
+  .tbd .h{font-size:13px;font-weight:900;color:#a8d6f8;margin-bottom:4px;}
+  .tbd .b{font-size:12.5px;color:#c2d8ee;line-height:1.7;}
+
+  /* 数据 */
+  .nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px;}
+  .num{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);
+    border-radius:10px;padding:15px 14px;text-align:center;}
+  .num b{display:block;font-size:26px;font-weight:900;color:#fff;line-height:1.15;letter-spacing:-.5px;}
+  .num span{display:block;font-size:11.5px;color:#bdd6ee;margin-top:3px;}
+
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:8px;overflow:hidden;}
+  th{background:var(--navy);color:#fff;font-weight:700;padding:9px 6px;font-size:12px;}
+  td{padding:8px 6px;text-align:center;border-bottom:1px solid #eef3f9;color:#3d4a5e;}
+  td.s{text-align:left;font-weight:700;color:var(--b1);}
+  td.up{color:var(--b2);font-weight:900;}
+
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px;}
+  .shot{position:relative;border-radius:9px;overflow:hidden;background:#e9eff7;}
+  .shot img{width:100%;height:86px;object-fit:cover;display:block;}
+  .shot span{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 6px;font-size:10.5px;color:#fff;
+    background:linear-gradient(180deg,rgba(10,24,54,0),rgba(10,24,54,.86));letter-spacing:.3px;}
+
+  /* 适合 */
+  .two{display:grid;gap:12px;margin-top:6px;}
+  .box{border-radius:10px;padding:15px 16px;}
+  .box.yes{background:#eef7ff;border:1px solid #cfe6f8;}
+  .box.no{background:#f7f9fc;border:1px solid #e5ebf3;}
+  .box .h{font-size:13.5px;font-weight:900;margin-bottom:9px;display:flex;align-items:center;gap:7px;}
+  .box.yes .h{color:var(--b2);}
+  .box.no .h{color:#7a8698;}
+  .box ul{padding-left:0;}
+  .box li{list-style:none;font-size:13px;line-height:1.7;color:#41506a;padding-left:15px;position:relative;margin-bottom:4px;}
+  .box li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;}
+  .box.yes li::before{background:var(--b3);}
+  .box.no li::before{background:#c2cad6;}
+
+  /* FAQ */
+  .faq{margin-top:6px;}
+  .faq details{border-bottom:1px solid var(--line);padding:15px 0;}
+  .faq summary{font-size:14px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none;
+    display:flex;justify-content:space-between;gap:14px;align-items:flex-start;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";flex:0 0 18px;color:var(--b3);font-weight:900;font-size:16px;text-align:right;}
+  .faq details[open] summary::after{content:"–";}
+  .faq .ans{font-size:13px;color:var(--muted);line-height:1.8;padding:10px 24px 0 0;}
+
+  /* 图片 */
+  .figure{position:relative;margin:20px 0 2px;border-radius:12px;overflow:hidden;background:#dbe6f2;
+    box-shadow:0 8px 22px rgba(13,47,108,.10);}
+  .figure img{display:block;width:100%;height:164px;object-fit:cover;}
+  .figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 9px;font-size:11.5px;color:#fff;
+    background:linear-gradient(180deg,rgba(8,20,46,0),rgba(8,20,46,.84));letter-spacing:.3px;}
+  .path .pimg{position:relative;margin:-18px -18px 15px;height:128px;background:#dbe6f2;}
+  .path .pimg img{display:block;width:100%;height:100%;object-fit:cover;}
+  .path .pimg span{position:absolute;left:0;right:0;bottom:0;padding:20px 14px 8px;font-size:11px;color:#fff;
+    background:linear-gradient(180deg,rgba(8,20,46,0),rgba(8,20,46,.8));letter-spacing:.3px;}
+  .res-card{margin-top:14px;background:#fff;border-radius:12px;overflow:hidden;padding:10px 10px 12px;}
+  .res-card img{display:block;width:100%;height:auto;}
+  .res-card figcaption{font-size:11.5px;color:#5a6b82;line-height:1.65;padding:7px 6px 0;text-align:center;}
+
+  /* 报名 */
+  .cta{background:linear-gradient(160deg,var(--navy),var(--b1));color:#fff;padding:34px 24px 30px;}
+  .cta h2{color:#fff;}
+  .cta .lead{color:#c7dcf1;}
+  .btn{display:block;width:100%;border:0;font-family:inherit;cursor:pointer;text-align:center;
+    background:linear-gradient(120deg,var(--b3),var(--b2));
+    color:#fff;font-size:15px;font-weight:900;letter-spacing:1px;padding:15px;border-radius:10px;
+    text-decoration:none;box-shadow:0 8px 20px rgba(21,101,192,.35);margin-top:4px;}
+  .phones{margin-top:24px;border-top:1px solid rgba(255,255,255,.18);padding-top:14px;}
+  .phone{display:flex;justify-content:space-between;align-items:center;text-decoration:none;
+    font-size:14px;padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.2);color:#b9cde3;}
+  .phone .v{color:#fff;font-weight:900;letter-spacing:.8px;}
+  .phone .tels{display:flex;flex-direction:column;align-items:flex-end;gap:3px;letter-spacing:.3px;}
+  .phone .tels a{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;line-height:1.75;}
+  .phone .tbd-v{color:#8fb2da;font-weight:400;letter-spacing:2px;}
+
+  /* 预约面板（二级菜单） */
+  body.lock{overflow:hidden;}
+  .mask{position:fixed;inset:0;z-index:99;background:rgba(6,16,38,.68);opacity:0;visibility:hidden;
+    transition:opacity .22s ease;}
+  .mask.on{opacity:1;visibility:visible;}
+  .sheet{position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:560px;height:92vh;
+    background:#fff;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden;
+    transform:translateY(28px);transition:transform .26s ease;box-shadow:0 -12px 40px rgba(6,16,38,.32);}
+  .mask.on .sheet{transform:translateY(0);}
+  .sheet-hd{flex:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:16px 18px 13px;background:linear-gradient(120deg,var(--b1),var(--b2));color:#fff;}
+  .sheet-hd b{display:block;font-size:16px;font-weight:900;letter-spacing:.5px;}
+  .sheet-hd span{display:block;font-size:11.5px;color:#cfe3f7;margin-top:3px;line-height:1.55;}
+  .sheet-x{flex:0 0 30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;
+    font-size:19px;line-height:1;cursor:pointer;font-family:inherit;margin-top:2px;}
+  .sheet-bd{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#f2f5f9;position:relative;}
+  .sheet-bd iframe{display:block;width:100%;height:1680px;border:0;background:#fff;}
+  .sheet-load{position:absolute;left:0;right:0;top:0;height:140px;display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;color:var(--muted);background:#fff;}
+  .sheet-ft{flex:0 0 auto;text-align:center;font-size:11px;color:#8b97a8;padding:8px 12px;background:#fff;
+    border-top:1px solid var(--line);}
+  .sheet-ft a{color:var(--b2);text-decoration:none;font-weight:700;}
+
+  footer{background:#0a1730;color:#7f92aa;padding:24px;font-size:11.5px;line-height:1.85;text-align:center;}
+
+  @media (max-width:380px){
+    .hero h1{font-size:26px;}
+    h2{font-size:19px;}
+    .cmp .v{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== 封面 ===== -->
+  <header class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-mask"></div>
+    <div class="hero-in">
+      <div class="brand"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TCe7btXYuoR3fzxPCY4chnXOn3e" alt="BOLEAD"><span>博识领航 · 多语种教学服务</span></div>
+      <div class="kick">公 益 助 学 · 质 量 优 先</div>
+      <h1>俄语推广<em>促教助学公益行动</em></h1>
+      <p>公益课打开一扇门，<br>系统课程带你走过去。</p>
+      <div class="hero-org">
+        <b>广东教育学会</b> × <b>全国中学俄语教学联盟</b><br>
+        联合发起 · 广州博识领航 × 谢寅华老师共同实施
+      </div>
+    </div>
+  </header>
+
+  <div class="tell">
+    <div class="dot">?</div>
+    <p>如果你家孩子<b>英语长期在 60–90 分之间</b>，怎么补都上不去，且现在是<b>高一或高二</b>——请往下看。</p>
+  </div>
+
+  <!-- ===== 01 政策 ===== -->
+  <section class="sec">
+    <span class="no">0 1</span>
+    <h2>高考外语，<em>不止英语一种</em></h2>
+    <div class="quote">
+      根据《普通高中课程方案》，高中外语学科包含<b>英语、日语、俄语、德语、法语、西班牙语</b>六个语种，学生可选择其中之一作为高考外语科目。
+    </div>
+    <p class="note">各省考试组织方式、报名要求与可选语种以当年省级教育考试院公告为准，建议以官方文件为最终依据。</p>
+
+    <div class="cmp">
+      <div>
+        <div class="k">英语课标词汇量</div>
+        <div class="v">3000+</div>
+        <div class="u">高中阶段累计要求</div>
+      </div>
+      <div>
+        <div class="k">俄语高考大纲词汇</div>
+        <div class="v">约 2000</div>
+        <div class="u">零基础起步的常见起点</div>
+      </div>
+    </div>
+    <p class="note">词汇量差异意味着同样的学习时间，单位投入产出的复习覆盖面不同。俄语从字母开始，没有前期欠账。</p>
+  </section>
+
+  <!-- ===== 02 为什么可行 ===== -->
+  <section class="sec cool">
+    <span class="no">0 2</span>
+    <h2>为什么这条路走得通</h2>
+    <p class="lead">不是因为俄语简单，而是因为它对英语薄弱的学生更友好。</p>
+    <ul class="why">
+      <li>
+        <div class="n">01</div>
+        <div>
+          <div class="t">同一起跑线</div>
+          <div class="d">俄语从字母、拼读开始，全班都没有基础。英语学得越久，欠账越多；换赛道等于把过去几年的劣势清零。</div>
+        </div>
+      </li>
+      <li>
+        <div class="n">02</div>
+        <div>
+          <div class="t">题型结构稳定</div>
+          <div class="d">全国卷俄语科目为听力、阅读理解、语言知识运用、写作四个板块，题型固定，适合通过系统训练形成稳定得分。</div>
+        </div>
+      </li>
+      <li>
+        <div class="n">03</div>
+        <div>
+          <div class="t">两年可完成教学周期</div>
+          <div class="d">高一或高二起班，两年左右可完成高考要求的教学进度。这也是为什么我们建议尽早评估、尽早决定。</div>
+        </div>
+      </li>
+    </ul>
+
+    <figure class="figure">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/M78vbByB7o2vxjx2iUHcRV2gn6b" alt="谢寅华老师在高考备考研讨会现场" style="object-position:center 92%;">
+      <figcaption>谢寅华老师 · 高考备考研讨会现场</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== 03 两条路径（核心）===== -->
+  <section class="sec">
+    <span class="no">0 3</span>
+    <h2>这里有两件事，<em>必须分开说</em></h2>
+    <p class="lead">很多家长把公益课当成解决方案，其实它只是第一步。公益课负责让大家知道这条路存在，真正的分数要靠后面的系统课程。</p>
+
+    <div class="path a">
+      <div class="pimg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GLNIbcoGFoOymcxktaDcQvgJnTd" alt="专家团队进校开展俄语教学指导" style="object-position:center 62%;"><span>专家团队进校 · 公益助学</span></div>
+      <span class="tag">第 一 步</span>
+      <h3>公益课 · 进校助学</h3>
+      <p>由广东教育学会与联盟共同发起，走进学校做政策解读、学法指导和体验课，帮助学生完成学情评估，判断是否适合改学俄语。</p>
+      <div class="res">作用：<b>看清路 · 做出判断</b>　性质：公益，不收费</div>
+    </div>
+
+    <div class="path b">
+      <div class="pimg"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/KySLb3xIbovfyoxL4iqc7hfVncf" alt="谢寅华老师线上教学" style="object-position:center 18%;"><span>谢寅华老师 · 线上教学</span></div>
+      <span class="tag">第 二 步</span>
+      <h3>提分网课 · 系统训练</h3>
+      <p>面向已经决定改学俄语的学生，利用周六日与寒暑假做系统授课。按零基础、进阶、冲刺分层，配合作业批改与阶段测评，把"能学"变成"能考"。</p>
+      <div class="res">作用：<b>真正拿到分数</b>　时间：周末 + 寒暑假</div>
+    </div>
+
+    <p class="mid">公益课解决"要不要走"，网课解决"走不走得完"。</p>
+  </section>
+
+  <!-- ===== 04 课程安排 ===== -->
+  <section class="sec dark">
+    <span class="no">0 4</span>
+    <h2>网课怎么上</h2>
+    <p class="lead">不占用正常上课时间，全部安排在周末与假期，与校内教学并行。</p>
+
+    <div class="grid2">
+      <div class="cell">
+        <div class="h">周末常规班</div>
+        <div class="b">每周固定课时，与校内进度同步推进，保证学习不断线。</div>
+      </div>
+      <div class="cell">
+        <div class="h">寒暑假集训</div>
+        <div class="b">集中时段做专项突破，补齐进度或强化听说读写薄弱环节。</div>
+      </div>
+      <div class="cell">
+        <div class="h">分层教学</div>
+        <div class="b">零基础起步班 / 进阶提分班 / 高三冲刺班，按测评结果分班。</div>
+      </div>
+      <div class="cell">
+        <div class="h">配套服务</div>
+        <div class="b">课堂回看、作业批改、阶段测评报告，家长可查看学习进度。</div>
+      </div>
+    </div>
+
+    <figure class="res-card">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ATtBbdvO8oll2sxzEHKc4tlKnjg" alt="谢寅华老师主编或参编的俄语高考系列教辅">
+      <figcaption>配套教辅 · 谢寅华老师主编 / 参编的俄语高考系列用书（部分）</figcaption>
+    </figure>
+
+    <div class="tbd">
+      <div class="h">▢ 上课平台（信息待补充）</div>
+      <div class="b">平台确定后将在此处说明：登录方式、设备要求、直播与回看入口、课堂互动方式。当前可先咨询课程顾问了解试听安排。</div>
+    </div>
+    <p class="note" style="color:#9fb6d0;">具体课时、班期与费用以当期开班通知为准。</p>
+  </section>
+
+  <!-- ===== 05 成果 ===== -->
+  <section class="sec">
+    <span class="no">0 5</span>
+    <h2>共建校的真实成绩</h2>
+    <p class="lead">2025 届共建校俄语高考成绩（节选），数据来自联盟共建校统计。</p>
+    <div class="nums" style="margin-top:0;">
+      <div class="num" style="background:var(--pale);border-color:#cfe3f7;"><b style="color:var(--b1);font-size:24px;">26</b><span style="color:#6d87a5;">共建学校（所）</span></div>
+      <div class="num" style="background:var(--pale);border-color:#cfe3f7;"><b style="color:var(--b1);font-size:24px;">7701</b><span style="color:#6d87a5;">参考学生（人）</span></div>
+      <div class="num" style="background:var(--pale);border-color:#cfe3f7;"><b style="color:var(--b1);font-size:24px;">122.04</b><span style="color:#6d87a5;">俄语高考均分</span></div>
+      <div class="num" style="background:var(--pale);border-color:#cfe3f7;"><b style="color:var(--b1);font-size:24px;">47.89</b><span style="color:#6d87a5;">平均提升（分）</span></div>
+    </div>
+
+    <table>
+      <thead><tr><th>共建学校</th><th>人数</th><th>中考英语</th><th>俄语均分</th><th>提升</th></tr></thead>
+      <tbody>
+        <tr><td class="s">阳光学校</td><td>535</td><td>63.81</td><td>118.38</td><td class="up">+54.57</td></tr>
+        <tr><td class="s">德威中学</td><td>94</td><td>69.05</td><td>123.37</td><td class="up">+54.32</td></tr>
+        <tr><td class="s">沂水县第二中学</td><td>297</td><td>73.03</td><td>126.84</td><td class="up">+53.81</td></tr>
+        <tr><td class="s">国花学校</td><td>405</td><td>71.20</td><td>124.76</td><td class="up">+53.56</td></tr>
+        <tr><td class="s">新乡高级中学</td><td>130</td><td>66.09</td><td>119.23</td><td class="up">+53.14</td></tr>
+        <tr><td class="s">临沂第 26 中学</td><td>97</td><td>68.23</td><td>120.83</td><td class="up">+52.60</td></tr>
+      </tbody>
+    </table>
+    <p class="note">表内学生均以俄语替代英语参加高考，俄语成绩直接计入高考总分；"中考英语"为入校基础，"俄语均分"为高考实际得分。按平均提升排序节选 6 所，完整名单可向顾问索取。往届数据不代表个体结果。</p>
+
+    <div class="shots">
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/P8ombWa6SoLTiWxMpIFctIGtnAc" alt="教研分享会"><span>教研分享会</span></div>
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Di0mboIdJo2HlTx42LFcvAZenQd" alt="高考备考研讨会"><span>高考备考研讨会</span></div>
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MuadbmEeRoZ0nPxuLePcn1YVnu0" alt="高三教学研讨会"><span>高三教学研讨会</span></div>
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/BTkub3YuioWOAKx4s2vc3bHYnBb" alt="中外交流"><span>中俄师生交流</span></div>
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Unbubghcqof24UxwnoZcEn99nYc" alt="中俄文化交流演出"><span>中俄文化交流演出</span></div>
+      <div class="shot"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/O4msbSPTSoTThyxBwnTcP73Xnph" alt="中俄师生长城合影"><span>中俄师生长城合影</span></div>
+    </div>
+  </section>
+
+  <!-- ===== 06 适合谁 ===== -->
+  <section class="sec cool">
+    <span class="no">0 6</span>
+    <h2>适合谁，不适合谁</h2>
+    <p class="lead">我们不建议所有人都改赛道，判断清楚比盲目开始更重要。</p>
+    <div class="two">
+      <div class="box yes">
+        <div class="h">● 适合</div>
+        <ul>
+          <li>英语长期 60–90 分，投入多但提升缓慢</li>
+          <li>目前高一或高二，还有一到两年教学周期</li>
+          <li>愿意每周固定投入时间，接受从零开始</li>
+          <li>记忆力、执行力和学习意愿尚可</li>
+        </ul>
+      </div>
+      <div class="box no">
+        <div class="h">○ 暂不建议</div>
+        <ul>
+          <li>已经高三下学期，时间不足以完成系统教学</li>
+          <li>英语成绩本身在 110 分以上，转轨机会成本偏高</li>
+          <li>不愿做背记与重复训练，期待"速成"</li>
+          <li>所在省份对俄语高考有特殊报考限制</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 07 FAQ ===== -->
+  <section class="sec">
+    <span class="no">0 7</span>
+    <h2>家长最常问的几件事</h2>
+    <div class="faq">
+      <details open>
+        <summary>改学俄语，报考大学专业会受限制吗？</summary>
+        <div class="ans">绝大多数普通专业对高考外语语种没有限制。少数外语类、涉外类专业或个别院校的特殊要求可能限定英语，需在填报前查阅当年招生章程。我们会协助学生对照目标院校专业要求做核查。</div>
+      </details>
+      <details>
+        <summary>学校没有俄语老师，怎么上课？</summary>
+        <div class="ans">两条路并行：一是由联盟协调师资派驻，支持学校开班；二是学生以校本课程加周末网课的方式学习。具体方式取决于学校意愿与班级规模，可先做需求沟通。</div>
+      </details>
+      <details>
+        <summary>零基础，两年时间够吗？</summary>
+        <div class="ans">俄语从字母起步，教学大纲相对聚焦。高一起班通常有两年以上完整周期，高二起班需要更密集的周末与假期投入。是否可行要结合学生测评结果判断，不能一概而论。</div>
+      </details>
+      <details>
+        <summary>公益课和网课是什么关系？需要额外付费吗？</summary>
+        <div class="ans">公益课由广东教育学会与联盟发起，进校开展，不收费。网课属于系统课程，需要单独报名并收费，费用按当期班期标准执行。两者不捆绑，家长可只参加公益课。</div>
+      </details>
+      <details>
+        <summary>线上课程会不会影响正常学习？</summary>
+        <div class="ans">线上课程安排在周六日与寒暑假的固定时段，不与校内正课冲突；以直播授课为主，支持回看，作业批改与阶段测评也在线上完成。集训期强度较高，建议学生提前做好时间规划。</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== 08 咨询 ===== -->
+  <div class="cta">
+    <span class="no" style="color:#7cc4f5;">0 8</span>
+    <h2>先做一次学情评估</h2>
+    <p class="lead">不急着报名，先判断孩子适不适合。评估包含英语基础、学习习惯、时间安排与目标院校要求，结果会给出明确建议。</p>
+    <button type="button" class="btn" id="bookBtn">预 约 学 情 评 估 / 试 听</button>
+    <div class="phones">
+      <div class="phone">
+        <span>咨询电话</span>
+        <span class="v tels">
+          <a href="tel:15066815135">谢老师 15066815135</a>
+          <a href="tel:18556422448">汪老师 18556422448</a>
+          <a href="tel:13533305556">戴老师 13533305556</a>
+        </span>
+      </div>
+      <div class="phone"><span>微信 / 企业微信</span><span class="v tbd-v">待 补 充</span></div>
+      <div class="phone"><span>公司地址</span><span class="v tbd-v">待 补 充</span></div>
+      <div class="phone" style="border-bottom:none;"><span>项目对接</span><span class="v">谢寅华</span></div>
+    </div>
+  </div>
+
+  <footer>
+    广东教育学会 × 全国中学俄语教学联盟 联合发起<br>
+    广州博识领航留学咨询有限公司 · 谢寅华老师共同实施<br><br>
+    本页内容仅供了解，不构成录取或成绩承诺；具体课程、费用与合作方式以双方签署协议为准。<br>
+    政策表述请以当年省级教育考试院及院校官方公告为准。
+  </footer>
+
+  <!-- ===== 预约面板（二级菜单） ===== -->
+  <div class="mask" id="bookMask" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-hd">
+        <div>
+          <b id="sheetTitle">预约学情评估 / 试听</b>
+          <span>无需注册登录，填好直接提交 · 1 个工作日内与您联系</span>
+        </div>
+        <button type="button" class="sheet-x" id="bookClose" aria-label="关闭">×</button>
+      </div>
+      <div class="sheet-bd" id="sheetBody">
+        <div class="sheet-load" id="sheetLoad">表单加载中…</div>
+        <iframe id="bookFrame" title="学情评估 / 试听预约表单" src="about:blank"></iframe>
+      </div>
+      <div class="sheet-ft">打不开表单？<a href="https://boshilinghang.github.io/ru-form/" target="_blank" rel="noopener">点此在新页面打开</a></div>
+    </div>
+  </div>
+
+</div>
+<script>
+(function(){
+  var FORM_URL='https://boshilinghang.github.io/ru-form/';
+  var btn=document.getElementById('bookBtn'),mask=document.getElementById('bookMask'),
+      closeBtn=document.getElementById('bookClose'),frame=document.getElementById('bookFrame'),
+      load=document.getElementById('sheetLoad'),body=document.getElementById('sheetBody'),loaded=false;
+  function open(){
+    mask.classList.add('on');mask.setAttribute('aria-hidden','false');
+    document.body.classList.add('lock');
+    if(!loaded){loaded=true;frame.src=FORM_URL;}
+    body.scrollTop=0;
+  }
+  function close(){
+    mask.classList.remove('on');mask.setAttribute('aria-hidden','true');
+    document.body.classList.remove('lock');
+  }
+  btn.addEventListener('click',open);
+  closeBtn.addEventListener('click',close);
+  mask.addEventListener('click',function(e){if(e.target===mask)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  frame.addEventListener('load',function(){if(frame.src.indexOf('about:blank')<0)load.style.display='none';});
+})();
+</script>
+</body>
+</html>
