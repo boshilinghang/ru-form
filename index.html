@@ -518,28 +518,37 @@
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<span>提交中...</span>`;
 
-      try {
-        const res = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(RECEIVER_EMAIL)}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify(payload)
-          }
-        );
+      // 用隐藏 iframe 发送普通表单 POST：不经过 fetch/XHR，
+      // 不受跨域限制和接口响应慢的影响，请求发出后即可提示成功。
+      let sink = document.getElementById("fsSink");
+      if (!sink) {
+        sink = document.createElement("iframe");
+        sink.name = "fsSink";
+        sink.id = "fsSink";
+        sink.style.display = "none";
+        document.body.appendChild(sink);
+      }
+      const post = document.createElement("form");
+      post.action = `https://formsubmit.co/${encodeURIComponent(RECEIVER_EMAIL)}`;
+      post.method = "POST";
+      post.target = "fsSink";
+      post.style.display = "none";
+      Object.keys(payload).forEach((key) => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = key;
+        input.value = payload[key] == null ? "" : String(payload[key]);
+        post.appendChild(input);
+      });
+      document.body.appendChild(post);
+      post.submit();
+      setTimeout(() => post.remove(), 3000);
 
-        if (!res.ok) throw new Error("提交失败");
-
+      setTimeout(() => {
         form.style.display = "none";
         successBox.style.display = "block";
-      } catch (err) {
-        alert("提交失败，请稍后重试。");
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>✓</span><span>匿名提交</span>`;
-      }
+        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 600);
     });
   </script>
 </body>
